@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-дайджест — Искусственный интеллект для начинающих</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+    <div class="gradient-bg"></div>
+
+    <header class="hero">
+        <div class="hero-badge">🔥 Бесплатный дайджест</div>
+        <h1 class="hero-title">AI <span class="gradient-text">для начинающих</span></h1>
+        <p class="hero-subtitle">10 материалов, которые помогут разобраться в мире искусственного интеллекта.<br>Выбрали самое важное и понятное.</p>
+        <a href="#cards" class="hero-btn glow-btn">Смотреть материалы ↓</a>
+    </header>
+
+    <div class="marquee">
+        <div class="marquee-track">
+            <span>🤖 ChatGPT • 🎨 Midjourney • 🧠 Нейросети • 📊 Машинное обучение • 💬 Промпты • 🚀 ИИ в бизнесе • 🔮 Будущее • ⚖️ Этика • 🛠️ Инструменты •</span>
+            <span>🤖 ChatGPT • 🎨 Midjourney • 🧠 Нейросети • 📊 Машинное обучение • 💬 Промпты • 🚀 ИИ в бизнесе • 🔮 Будущее • ⚖️ Этика • 🛠️ Инструменты •</span>
+        </div>
+    </div>
+
+    <section class="stats" data-animate="fade-up">
+        <div class="stat-item">
+            <span class="stat-number" data-target="10">0</span>
+            <span class="stat-label">материалов</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" data-target="5">0</span>
+            <span class="stat-label">тем</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" data-target="100">0</span>
+            <span class="stat-label">% новичкам</span>
+        </div>
+    </section>
+
+    <main id="cards" class="container">
+        <div class="section-header" data-animate="fade-up">
+            <h2>Материалы для изучения</h2>
+            <p>Нажми на карточку, чтобы открыть полный материал</p>
+        </div>
+
+        <div class="cards-grid">
+            {% for material in materials %}
+            <article class="card card-glow" style="--card-color: {{ material.color }}" data-category="{{ material.category }}" data-animate="{{ 'fade-left' if loop.index % 2 == 0 else 'fade-right' }}">
+                <div class="card-icon">{{ material.icon }}</div>
+                <div class="card-category" style="background: {{ material.color }}20; color: {{ material.color }}">{{ material.category }}</div>
+                <h3 class="card-title">{{ material.title }}</h3>
+                <p class="card-desc">{{ material.description }}</p>
+                <a href="{{ material.url }}" target="_blank" rel="noopener" class="card-btn glow-btn" style="background: {{ material.color }};">
+                    Открыть материал →
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+    </main>
+
+    <section class="cta" data-animate="fade-up">
+        <div class="cta-content">
+            <h2>Готов погрузиться в мир ИИ?</h2>
+            <p>Начни с первого материала — это займёт всего 5 минут</p>
+            <a href="#cards" class="cta-btn glow-btn">Выбрать материал</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>AI-дайджест &mdash; создано с ❤️ для новичков</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
